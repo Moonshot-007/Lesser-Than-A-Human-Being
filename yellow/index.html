@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lesser Than A Human Being — 02: Yellow</title>
+  <style>
+    :root {
+      --bg-sanctuary: #faf7f0;
+      --ink-sanctuary: #2b2621;
+      --gold: #c69f4b;
+      --gold-soft: #e2d1a7;
+      --muted-sanctuary: #7a7064;
+      --bg-excavate: #ffffff;
+      --ink-excavate: #000000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* =========================
+       MODE 1: WARM SANCTUARY
+    ========================= */
+    body.sanctuary {
+      background: var(--bg-sanctuary);
+      color: var(--ink-sanctuary);
+      font-family: Georgia, "Times New Roman", serif;
+      transition: background 0.9s ease, color 0.5s ease;
+    }
+
+    body.sanctuary.decay-2 { background: #f5f1e6; }
+    body.sanctuary.decay-3 { background: #eee8da; }
+    body.sanctuary.decay-4 { background: #e3dcd0; }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(250, 247, 240, 0.92);
+      backdrop-filter: blur(4px);
+      border-bottom: 1px solid var(--gold-soft);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body.excavate header {
+      background: #ffffff;
+      border-bottom: 1px solid #000000;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #000000;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-back {
+      background: none;
+      border: 1px solid var(--gold-soft);
+      padding: 4px 8px;
+      font: inherit;
+      font-size: 10px;
+      color: var(--ink-sanctuary);
+      cursor: pointer;
+    }
+
+    body.excavate .header-back {
+      border-color: #000000;
+      color: #000000;
+    }
+
+    .status-pill {
+      color: var(--muted-sanctuary);
+      font-size: 11px;
+    }
+
+    body.excavate .status-pill {
+      color: #000000;
+      font-weight: 700;
+    }
+
+    /* =========================
+       MAIN STAGE
+    ========================= */
+    .stage {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 90px 18px 220px;
+    }
+
+    /* =========================
+       GALLERY VIEW (MULTI-SHRINE)
+    ========================= */
+    .gallery-wrap {
+      width: 100%;
+      max-width: 780px;
+      margin-top: 20px;
+    }
+
+    .gallery-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--gold-soft);
+      padding-bottom: 14px;
+    }
+
+    .gallery-head h1 {
+      font-weight: normal;
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+
+    .gallery-head p {
+      font-size: 13px;
+      color: var(--muted-sanctuary);
+    }
+
+    .btn-add-shrine {
+      padding: 10px 16px;
+      background: var(--gold);
+      border: 1px solid var(--gold);
+      color: #fff;
+      font-family: ui-sans-serif, -apple-system, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .shrine-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .shrine-card {
+      background: #ffffff;
+      border: 1px solid var(--gold-soft);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(43, 38, 33, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .shrine-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .shrine-card-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #f5f1e8;
+      border: 1px solid #ede5d4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .shrine-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .shrine-card-placeholder {
+      font-family: Georgia, serif;
+      font-size: 12px;
+      color: var(--muted-sanctuary);
+      padding: 8px;
+      text-align: center;
+    }
+
+    .shrine-card-title {
+      font-size: 16px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      word-break: break-word;
+    }
+
+    .shrine-card-meta {
+      font-family: ui-sans-serif, -apple-system, sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted-sanctuary);
+      margin-bottom: 12px;
+    }
+
+    .shrine-card-actions {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #f0e8d6;
+      padding-top: 8px;
+    }
+
+    .card-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: ui-sans-serif, -apple-system, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--ink-sanctuary);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .card-link.delete {
+      color: var(--muted-sanctuary);
+    }
+
+    .card-link.delete:hover {
+      color: #8b3a2b;
+    }
+
+    .gallery-note {
+      margin-top: 28px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 10px;
+      color: #9b9184;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    /* =========================
+       SETUP VIEW
+    ========================= */
+    .setup-card {
+      max-width: 440px;
+      width: 100%;
+      margin-top: 4vh;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid var(--gold-soft);
+      padding: 40px 28px;
+      box-shadow: 0 12px 34px rgba(43, 38, 33, 0.06);
+    }
+
+    .setup-card h1 {
+      font-weight: normal;
+      font-size: 26px;
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+
+    .setup-card p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted-sanctuary);
+      margin-bottom: 26px;
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .field-group label {
+      display: block;
+      font-family: ui-sans-serif, -apple-system, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-sanctuary);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--gold-soft);
+      background: #faf8f4;
+      color: var(--ink-sanctuary);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--gold);
+      background: #ffffff;
+    }
+
+    .file-upload-btn {
+      display: inline-block;
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px dashed var(--gold);
+      background: #fdfbf6;
+      color: var(--ink-sanctuary);
+      font-family: ui-sans-serif, -apple-system, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .file-upload-btn input {
+      display: none;
+    }
+
+    .preview-thumb {
+      max-width: 120px;
+      max-height: 120px;
+      margin: 12px auto 0;
+      display: none;
+      border: 1px solid var(--gold-soft);
+      padding: 4px;
+      background: #fff;
+    }
+
+    .btn-primary {
+      margin-top: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #ffffff;
+      font-family: ui-sans-serif, -apple-system, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-primary:hover { opacity: 0.9; }
+
+    .local-note {
+      margin-top: 18px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 10px;
+      color: #9b9184;
+      letter-spacing: 0.04em;
+    }
+
+    /* =========================
+       SHRINE ALTAR
+    ========================= */
+    .altar-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .greeting {
+      text-align: center;
+      margin-bottom: 22px;
+      transition: opacity 0.4s ease;
+    }
+
+    .greeting h2 {
+      font-weight: normal;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .greeting span {
+      font-family: ui-sans-serif, -apple-system, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-sanctuary);
+    }
+
+    body.excavate .greeting h2,
+    body.excavate .greeting span {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #000000;
+    }
+
+    .centerpiece {
+      position: relative;
+      z-index: 5;
+      background: #ffffff;
+      border: 1px solid var(--gold-soft);
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(43, 38, 33, 0.08);
+      max-width: 320px;
+      width: 100%;
+      text-align: center;
+      transition: filter 0.7s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    body.excavate .centerpiece {
+      border: 1px solid #000000;
+      box-shadow: none;
+    }
+
+    .centerpiece img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 280px;
+      object-fit: cover;
+      transition: filter 0.8s ease;
+    }
+
+    .centerpiece-label {
+      margin-top: 12px;
+      font-size: 17px;
+      letter-spacing: 0.02em;
+      word-break: break-word;
+    }
+
+    body.excavate .centerpiece-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .altar-clear-note {
+      display: none;
+      margin-top: 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      text-align: center;
+      line-height: 1.7;
+      max-width: 340px;
+      color: #000;
+    }
+
+    .altar-clear-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    /* =========================
+       RECEIPT / PRAYER PILE
+    ========================= */
+    .pile-layer {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      min-height: 120px;
+      margin-top: -10px;
+      pointer-events: none;
+    }
+
+    .receipt {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 260px;
+      max-width: 82vw;
+      background: #fffdf8;
+      border: 1px solid var(--gold-soft);
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(43, 38, 33, 0.07);
+      pointer-events: auto;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease, background 0.3s ease;
+    }
+
+    .receipt .stamp {
+      display: inline-block;
+      font-family: ui-sans-serif, -apple-system, sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-soft);
+      padding: 2px 5px;
+      margin-bottom: 8px;
+    }
+
+    .receipt .text {
+      font-size: 14px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .receipt .meta {
+      margin-top: 10px;
+      font-family: ui-sans-serif, -apple-system, sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--muted-sanctuary);
+      text-transform: uppercase;
+    }
+
+    .receipt.age-mid { color: #5c544b; border-color: #d8ccb2; }
+    .receipt.age-old { color: #8c8479; background: #f2eee6; border-color: #d1c7b2; }
+
+    body.sanctuary.decay-2 .receipt { border-width: 1.5px; box-shadow: 2px 3px 0 rgba(43, 38, 33, 0.12); }
+    body.sanctuary.decay-3 .receipt { border-color: #8f7438; box-shadow: 3px 4px 0 rgba(43, 38, 33, 0.22); }
+    body.sanctuary.decay-4 .receipt { border: 2px solid #2b2621; box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.28); }
+    .receipt.inverted { background: #2b2621; color: #faf7f0; border-color: #2b2621; }
+    .receipt.inverted .meta, .receipt.inverted .stamp { color: #e2d1a7; border-color: #5c5244; }
+
+    @keyframes pileShake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1px); }
+      75% { transform: translate(2px, -1px); }
+    }
+    .shake { animation: pileShake 0.18s linear; }
+
+    /* =========================
+       MODE 2: COLD EXCAVATION
+    ========================= */
+    body.excavate {
+      background: var(--bg-excavate);
+      color: var(--ink-excavate);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      transition: none;
+    }
+
+    body.excavate .receipt {
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+      box-shadow: none;
+      cursor: grab;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body.excavate .receipt.is-top {
+      border: 2px solid #000000;
+      box-shadow: 6px 6px 0 #000000;
+    }
+
+    body.excavate .receipt.dragging {
+      cursor: grabbing;
+      box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.18);
+      opacity: 0.92;
+      z-index: 9999 !important;
+    }
+
+    body.excavate .receipt .stamp {
+      color: #000;
+      border-color: #000;
+      font-family: ui-monospace, monospace;
+    }
+
+    body.excavate .receipt .meta {
+      color: #444;
+      font-family: ui-monospace, monospace;
+    }
+
+    body.excavate .receipt.inverted {
+      background: #000000;
+      color: #ffffff;
+      border-color: #000000;
+    }
+
+    /* =========================
+       BOTTOM DOCK
+    ========================= */
+    .dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 950;
+      background: rgba(250, 247, 240, 0.96);
+      border-top: 1px solid var(--gold-soft);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    body.excavate .dock {
+      background: #ffffff;
+      border-top: 1px solid #000000;
+    }
+
+    .dock-inner {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .composer-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .composer-row input[type="text"] {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    .btn-offer {
+      padding: 10px 16px;
+      background: var(--gold);
+      border: 1px solid var(--gold);
+      color: #fff;
+      font-family: ui-sans-serif, -apple-system, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .dock-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-sans-serif, -apple-system, sans-serif;
+      font-size: 11px;
+      color: var(--muted-sanctuary);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--muted-sanctuary);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .link-btn:hover { color: var(--ink-sanctuary); }
+
+    body.excavate .dock-actions {
+      font-family: ui-monospace, monospace;
+      color: #000000;
+    }
+
+    body.excavate .link-btn {
+      color: #000000;
+      font-weight: 700;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="sanctuary">
+
+  <header>
+    <div class="header-left">
+      <button type="button" class="header-back hidden" id="backToGalleryBtn">&larr; Shrines</button>
+      <span><strong>Lesser Than A Human Being</strong> // 02: Yellow</span>
+    </div>
+    <div class="status-pill" id="statusPill">SANCTUARY</div>
+  </header>
+
+  <main class="stage">
+    <!-- GALLERY VIEW -->
+    <section class="gallery-wrap hidden" id="galleryView">
+      <div class="gallery-head">
+        <div>
+          <h1>Your Sanctuaries</h1>
+          <p id="gallerySub">Private rooms for the things that shaped you.</p>
+        </div>
+        <button type="button" class="btn-add-shrine" id="newShrineBtn">+ New Shrine</button>
+      </div>
+      <div class="shrine-grid" id="shrineGrid"></div>
+      <div class="gallery-note">LOCAL STORAGE ONLY · 0 BYTES TRANSMITTED · NO TRACKING</div>
+    </section>
+
+    <!-- SETUP VIEW -->
+    <section class="setup-card hidden" id="setupView">
+      <h1>Place an offering</h1>
+      <p>A quiet, private sanctuary for the work, hobby, or memory that shaped you. Return whenever you like to leave more notes.</p>
+
+      <div class="field-group">
+        <label for="titleInput">What are you honoring?</label>
+        <input type="text" id="titleInput" placeholder="e.g., an album, a film, a game, a place" maxlength="60" />
+      </div>
+
+      <div class="field-group">
+        <label>Upload an image (optional)</label>
+        <label class="file-upload-btn" for="imageInput">
+          <span id="uploadLabel">Choose an image for the altar</span>
+          <input type="file" id="imageInput" accept="image/*" />
+        </label>
+        <img id="previewThumb" class="preview-thumb" alt="Preview" />
+      </div>
+
+      <button type="button" class="btn-primary" id="createShrineBtn">Create Sanctuary</button>
+      <div class="local-note">LOCAL STORAGE ONLY · 0 BYTES TRANSMITTED · NO TRACKING</div>
+    </section>
+
+    <!-- SHRINE VIEW -->
+    <section class="altar-wrap hidden" id="shrineView">
+      <div class="greeting" id="greetingBlock">
+        <h2 id="greetingTitle">Welcome to your sanctuary.</h2>
+        <span id="greetingSub">DAY 01 · 0 OFFERINGS</span>
+      </div>
+
+      <div class="centerpiece" id="centerpiece">
+        <img id="altarImage" class="hidden" alt="Shrine centerpiece" />
+        <div class="centerpiece-label" id="altarLabel"></div>
+      </div>
+
+      <div class="pile-layer" id="pileLayer"></div>
+
+      <div class="altar-clear-note" id="altarClearNote">
+        The altar is clear.<br /><br />
+        You can appreciate what shaped you<br />
+        without burying it.<br />
+        <div class="altar-clear-actions">
+          <button type="button" class="link-btn" id="returnToSanctuaryBtn">Keep shrine</button>
+          <button type="button" class="link-btn" id="deleteEmptyShrineBtn">Delete shrine</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM DOCK -->
+  <div class="dock hidden" id="dock">
+    <div class="dock-inner" id="sanctuaryDock">
+      <div class="composer-row">
+        <input type="text" id="prayerInput" placeholder="Write a prayer, note, or why it stays with you..." maxlength="160" />
+        <button type="button" class="btn-offer" id="addPrayerBtn">Leave Note</button>
+      </div>
+      <div class="dock-actions">
+        <span id="localHint">Saved locally in this browser.</span>
+        <button type="button" class="link-btn" id="enterExcavateBtn">Clear the altar</button>
+      </div>
+    </div>
+
+    <div class="dock-inner hidden" id="excavateDock">
+      <div class="dock-actions">
+        <span id="excavateCount">RECEIPTS LEFT: 0 · DRAG EACH OFF SCREEN</span>
+        <button type="button" class="link-btn" id="stopExcavateBtn">Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LEGACY_KEY = 'lthb_mod02_yellow_v1';
+    const STORAGE_KEY = 'lthb_mod02_yellow_v2';
+    const STAMPS = ['CHERISHED', 'DEVOTED', 'KEPT', 'REMEMBERED', 'SACRED', 'SAVED', 'MINE'];
+
+    let state = {
+      shrines: [],
+      activeId: null,
+      creating: false
+    };
+
+    let pendingImageData = '';
+
+    // DOM refs
+    const body = document.body;
+    const galleryView = document.getElementById('galleryView');
+    const gallerySub = document.getElementById('gallerySub');
+    const shrineGrid = document.getElementById('shrineGrid');
+    const setupView = document.getElementById('setupView');
+    const shrineView = document.getElementById('shrineView');
+    const backToGalleryBtn = document.getElementById('backToGalleryBtn');
+    const dock = document.getElementById('dock');
+    const sanctuaryDock = document.getElementById('sanctuaryDock');
+    const excavateDock = document.getElementById('excavateDock');
+    const statusPill = document.getElementById('statusPill');
+    const greetingTitle = document.getElementById('greetingTitle');
+    const greetingSub = document.getElementById('greetingSub');
+    const altarImage = document.getElementById('altarImage');
+    const altarLabel = document.getElementById('altarLabel');
+    const pileLayer = document.getElementById('pileLayer');
+    const altarClearNote = document.getElementById('altarClearNote');
+    const excavateCount = document.getElementById('excavateCount');
+    const prayerInput = document.getElementById('prayerInput');
+    const titleInput = document.getElementById('titleInput');
+    const uploadLabel = document.getElementById('uploadLabel');
+    const previewThumb = document.getElementById('previewThumb');
+
+    function getActiveShrine() {
+      return state.shrines.find(s => s.id === state.activeId) || null;
+    }
+
+    function loadState() {
+      try {
+        const rawV2 = localStorage.getItem(STORAGE_KEY);
+        if (rawV2) {
+          const parsed = JSON.parse(rawV2);
+          if (parsed && Array.isArray(parsed.shrines)) {
+            state = { shrines: parsed.shrines, activeId: parsed.activeId || null, creating: false };
+            return;
+          }
+        }
+        // Migrate old single-shrine v1 save seamlessly
+        const rawV1 = localStorage.getItem(LEGACY_KEY);
+        if (rawV1) {
+          const old = JSON.parse(rawV1);
+          if (old && old.createdAt) {
+            const id = 'shrine_' + old.createdAt;
+            state.shrines.push({
+              id,
+              title: old.title || 'UNTITLED',
+              image: old.image || '',
+              createdAt: old.createdAt,
+              mode: old.mode || 'sanctuary',
+              receipts: Array.isArray(old.receipts) ? old.receipts : []
+            });
+            state.activeId = id;
+            saveState();
+          }
+        }
+      } catch (err) {
+        console.warn('Could not read localStorage', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          shrines: state.shrines,
+          activeId: state.activeId
+        }));
+      } catch (err) {
+        alert('Browser storage is full. Try clearing receipts or deleting an older shrine.');
+      }
+    }
+
+    // Client-side image compression
+    document.getElementById('imageInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const MAX = 540;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > MAX) {
+            h = Math.round(h * (MAX / w));
+            w = MAX;
+          } else if (h > MAX) {
+            w = Math.round(w * (MAX / h));
+            h = MAX;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+
+          pendingImageData = canvas.toDataURL('image/jpeg', 0.68);
+          previewThumb.src = pendingImageData;
+          previewThumb.style.display = 'block';
+          uploadLabel.textContent = 'Image selected — click to change';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function resetSetupForm() {
+      titleInput.value = '';
+      pendingImageData = '';
+      previewThumb.src = '';
+      previewThumb.style.display = 'none';
+      uploadLabel.textContent = 'Choose an image for the altar';
+      document.getElementById('imageInput').value = '';
+    }
+
+    // Navigation actions
+    document.getElementById('newShrineBtn').addEventListener('click', () => {
+      resetSetupForm();
+      state.activeId = null;
+      state.creating = true;
+      render();
+    });
+
+    backToGalleryBtn.addEventListener('click', () => {
+      state.activeId = null;
+      state.creating = false;
+      saveState();
+      render();
+    });
+
+    // Create Sanctuary
+    document.getElementById('createShrineBtn').addEventListener('click', () => {
+      const title = titleInput.value.trim();
+      if (!title && !pendingImageData) {
+        titleInput.focus();
+        return;
+      }
+      const newShrine = {
+        id: 'shrine_' + Date.now(),
+        title: title || 'UNTITLED',
+        image: pendingImageData,
+        createdAt: Date.now(),
+        mode: 'sanctuary',
+        receipts: []
+      };
+      state.shrines.push(newShrine);
+      state.activeId = newShrine.id;
+      state.creating = false;
+      resetSetupForm();
+      saveState();
+      render();
+    });
+
+    // Delete a shrine (if it has receipts, force excavation first)
+    function requestDeleteShrine(id) {
+      const target = state.shrines.find(s => s.id === id);
+      if (!target) return;
+
+      if (target.receipts.length > 0) {
+        target.mode = 'excavate';
+        state.activeId = target.id;
+        state.creating = false;
+        saveState();
+        render();
+        return;
+      }
+
+      state.shrines = state.shrines.filter(s => s.id !== id);
+      if (state.activeId === id) state.activeId = null;
+      saveState();
+      render();
+    }
+
+    document.getElementById('deleteEmptyShrineBtn').addEventListener('click', () => {
+      const shrine = getActiveShrine();
+      if (!shrine) return;
+      requestDeleteShrine(shrine.id);
+    });
+
+    // Add Prayer / Receipt
+    function addPrayer() {
+      const shrine = getActiveShrine();
+      if (!shrine) return;
+      const text = prayerInput.value.trim();
+      if (!text) return;
+
+      const idx = shrine.receipts.length;
+      const spreadX = Math.min(20 + idx * 9, 135);
+      const rotRange = Math.min(1.5 + idx * 0.9, 14);
+      const topDrift = idx < 4 ? idx * 46 : Math.max(-240, -140 + (idx % 6) * 44 + (Math.random() * 40 - 20));
+
+      shrine.receipts.push({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        text,
+        createdAt: Date.now(),
+        stamp: idx >= 4 && Math.random() > 0.35 ? STAMPS[Math.floor(Math.random() * STAMPS.length)] : '',
+        offsetX: Math.round((Math.random() * 2 - 1) * spreadX),
+        offsetY: Math.round(topDrift),
+        rotation: Number(((Math.random() * 2 - 1) * rotRange).toFixed(2)),
+        inverted: idx >= 12 && Math.random() > 0.65
+      });
+
+      saveState();
+      prayerInput.value = '';
+      render(true);
+    }
+
+    document.getElementById('addPrayerBtn').addEventListener('click', addPrayer);
+    prayerInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addPrayer();
+    });
+
+    // Mode Switching
+    document.getElementById('enterExcavateBtn').addEventListener('click', () => {
+      const shrine = getActiveShrine();
+      if (!shrine) return;
+      shrine.mode = 'excavate';
+      saveState();
+      render();
+    });
+
+    document.getElementById('stopExcavateBtn').addEventListener('click', () => {
+      const shrine = getActiveShrine();
+      if (!shrine) return;
+      shrine.mode = 'sanctuary';
+      saveState();
+      render();
+    });
+
+    document.getElementById('returnToSanctuaryBtn').addEventListener('click', () => {
+      const shrine = getActiveShrine();
+      if (!shrine) return;
+      shrine.mode = 'sanctuary';
+      saveState();
+      render();
+    });
+
+    function daysSince(ts) {
+      if (!ts) return 1;
+      return Math.max(1, Math.floor((Date.now() - ts) / 86400000) + 1);
+    }
+
+    function formatStampDate(ts, originTs) {
+      const d = new Date(ts);
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      const dayNum = Math.max(1, Math.floor((ts - (originTs || ts)) / 86400000) + 1);
+      return `DAY ${String(dayNum).padStart(2, '0')} · ${hh}:${mm}`;
+    }
+
+    // Drag-to-clear
+    function attachDrag(el, receiptId, shrine) {
+      let dragging = false;
+      let startX = 0, startY = 0;
+      let curX = 0, curY = 0;
+
+      const onDown = (e) => {
+        if (shrine.mode !== 'excavate') return;
+        dragging = true;
+        const pt = e.touches ? e.touches[0] : e;
+        startX = pt.clientX;
+        startY = pt.clientY;
+        el.classList.add('dragging');
+      };
+
+      const onMove = (e) => {
+        if (!dragging) return;
+        const pt = e.touches ? e.touches[0] : e;
+        curX = pt.clientX - startX;
+        curY = pt.clientY - startY;
+        el.style.transform = `translate(calc(-50% + ${el.dataset.ox}px + ${curX}px), ${curY}px) rotate(${el.dataset.rot}deg)`;
+      };
+
+      const onUp = () => {
+        if (!dragging) return;
+        dragging = false;
+        el.classList.remove('dragging');
+        if (Math.hypot(curX, curY) > 110) {
+          shrine.receipts = shrine.receipts.filter(r => r.id !== receiptId);
+          saveState();
+          render();
+        } else {
+          el.style.transform = `translate(calc(-50% + ${el.dataset.ox}px), 0px) rotate(${el.dataset.rot}deg)`;
+        }
+        curX = 0; curY = 0;
+      };
+
+      el.addEventListener('mousedown', onDown);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      el.addEventListener('touchstart', onDown, { passive: true });
+      window.addEventListener('touchmove', onMove, { passive: true });
+      window.addEventListener('touchend', onUp);
+    }
+
+    // Main Render
+    function render(didAdd = false) {
+      const shrine = getActiveShrine();
+
+      // View 1: Creating a new shrine (or zero shrines exist yet)
+      if (state.creating || state.shrines.length === 0) {
+        body.className = 'sanctuary';
+        galleryView.classList.add('hidden');
+        shrineView.classList.add('hidden');
+        dock.classList.add('hidden');
+        setupView.classList.remove('hidden');
+        backToGalleryBtn.classList.toggle('hidden', state.shrines.length === 0);
+        statusPill.textContent = 'NEW SHRINE';
+        return;
+      }
+
+      // View 2: Multi-Shrine Gallery
+      if (!shrine) {
+        body.className = 'sanctuary';
+        setupView.classList.add('hidden');
+        shrineView.classList.add('hidden');
+        dock.classList.add('hidden');
+        galleryView.classList.remove('hidden');
+        backToGalleryBtn.classList.add('hidden');
+        statusPill.textContent = `${state.shrines.length} ${state.shrines.length === 1 ? 'SHRINE' : 'SHRINES'}`;
+
+        const totalNotes = state.shrines.reduce((acc, s) => acc + s.receipts.length, 0);
+        gallerySub.textContent = `${state.shrines.length} private ${state.shrines.length === 1 ? 'sanctuary' : 'sanctuaries'} · ${totalNotes} total offerings.`;
+
+        shrineGrid.innerHTML = '';
+        state.shrines.forEach(s => {
+          const card = document.createElement('div');
+          card.className = 'shrine-card';
+
+          const thumb = document.createElement('div');
+          thumb.className = 'shrine-card-thumb';
+          if (s.image) {
+            const img = document.createElement('img');
+            img.src = s.image;
+            img.alt = s.title;
+            thumb.appendChild(img);
+          } else {
+            const ph = document.createElement('div');
+            ph.className = 'shrine-card-placeholder';
+            ph.textContent = s.title;
+            thumb.appendChild(ph);
+          }
+          thumb.addEventListener('click', () => {
+            state.activeId = s.id;
+            saveState();
+            render();
+          });
+
+          const titleEl = document.createElement('div');
+          titleEl.className = 'shrine-card-title';
+          titleEl.textContent = s.title;
+          titleEl.addEventListener('click', () => {
+            state.activeId = s.id;
+            saveState();
+            render();
+          });
+
+          const meta = document.createElement('div');
+          meta.className = 'shrine-card-meta';
+          meta.textContent = `DAY ${String(daysSince(s.createdAt)).padStart(2, '0')} · ${s.receipts.length} ${s.receipts.length === 1 ? 'OFFERING' : 'OFFERINGS'}`;
+
+          const actions = document.createElement('div');
+          actions.className = 'shrine-card-actions';
+
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'card-link';
+          openBtn.textContent = 'Enter';
+          openBtn.addEventListener('click', () => {
+            state.activeId = s.id;
+            saveState();
+            render();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'card-link delete';
+          delBtn.textContent = s.receipts.length > 0 ? 'Clear & Delete' : 'Delete';
+          delBtn.addEventListener('click', () => requestDeleteShrine(s.id));
+
+          actions.appendChild(openBtn);
+          actions.appendChild(delBtn);
+
+          card.appendChild(thumb);
+          card.appendChild(titleEl);
+          card.appendChild(meta);
+          card.appendChild(actions);
+          shrineGrid.appendChild(card);
+        });
+        return;
+      }
+
+      // View 3: Active Shrine Altar
+      galleryView.classList.add('hidden');
+      setupView.classList.add('hidden');
+      shrineView.classList.remove('hidden');
+      dock.classList.remove('hidden');
+      backToGalleryBtn.classList.remove('hidden');
+
+      const count = shrine.receipts.length;
+      const day = daysSince(shrine.createdAt);
+
+      let decayClass = 'decay-1';
+      if (count >= 16) decayClass = 'decay-4';
+      else if (count >= 10) decayClass = 'decay-3';
+      else if (count >= 5) decayClass = 'decay-2';
+
+      if (shrine.mode === 'excavate') {
+        body.className = 'excavate';
+        statusPill.textContent = 'EXCAVATION';
+        sanctuaryDock.classList.add('hidden');
+        excavateDock.classList.remove('hidden');
+        greetingTitle.textContent = count > 0 ? 'Remove each receipt by hand.' : 'Altar clear.';
+        greetingSub.textContent = `RECEIPTS REMAINING: ${count}`;
+        excavateCount.textContent = count > 0
+          ? `RECEIPTS LEFT: ${count} · DRAG EACH OFF`
+          : `RECEIPTS LEFT: 0`;
+        altarImage.style.filter = 'none';
+      } else {
+        body.className = `sanctuary ${decayClass}`;
+        statusPill.textContent = 'SANCTUARY';
+        sanctuaryDock.classList.remove('hidden');
+        excavateDock.classList.add('hidden');
+
+        if (count === 0) greetingTitle.textContent = 'Welcome to your sanctuary.';
+        else if (count < 5) greetingTitle.textContent = 'Welcome back. Your altar remembers you.';
+        else if (count < 10) greetingTitle.textContent = 'Your collection is growing.';
+        else greetingTitle.textContent = 'Thank you for keeping this alive.';
+
+        greetingSub.textContent = `DAY ${String(day).padStart(2, '0')} · ${count} ${count === 1 ? 'OFFERING' : 'OFFERINGS'}`;
+
+        const sat = Math.max(25, 100 - Math.max(0, count - 4) * 5.5);
+        altarImage.style.filter = `saturate(${sat}%)`;
+      }
+
+      if (shrine.image) {
+        altarImage.src = shrine.image;
+        altarImage.classList.remove('hidden');
+      } else {
+        altarImage.classList.add('hidden');
+      }
+      altarLabel.textContent = shrine.title;
+
+      altarClearNote.style.display = (shrine.mode === 'excavate' && count === 0) ? 'block' : 'none';
+
+      pileLayer.innerHTML = '';
+      if (didAdd) {
+        pileLayer.classList.remove('shake');
+        void pileLayer.offsetWidth;
+        pileLayer.classList.add('shake');
+      }
+
+      shrine.receipts.forEach((r, idx) => {
+        const el = document.createElement('div');
+        el.className = 'receipt';
+
+        const ageDays = Math.floor((Date.now() - r.createdAt) / 86400000);
+        if (shrine.mode === 'sanctuary') {
+          if (ageDays >= 7) el.classList.add('age-old');
+          else if (ageDays >= 3) el.classList.add('age-mid');
+        }
+        if (r.inverted) el.classList.add('inverted');
+        if (shrine.mode === 'excavate' && idx === shrine.receipts.length - 1) {
+          el.classList.add('is-top');
+        }
+
+        el.style.zIndex = String(10 + idx);
+        el.style.top = `${r.offsetY}px`;
+        el.style.transform = `translate(calc(-50% + ${r.offsetX}px), 0px) rotate(${r.rotation}deg)`;
+        el.dataset.ox = r.offsetX;
+        el.dataset.rot = r.rotation;
+
+        const stampHtml = r.stamp ? `<div class="stamp">${r.stamp}</div>` : '';
+        el.innerHTML = `
+          ${stampHtml}
+          <div class="text"></div>
+          <div class="meta">${formatStampDate(r.createdAt, shrine.createdAt)}</div>
+        `;
+        el.querySelector('.text').textContent = r.text;
+
+        if (shrine.mode === 'excavate') {
+          attachDrag(el, r.id, shrine);
+        }
+
+        pileLayer.appendChild(el);
+      });
+    }
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
